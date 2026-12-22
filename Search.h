@@ -7,6 +7,6 @@
 using namespace std;
 
 int FindLeafPath(string filename,int key,int path[],int& pathLen);
-int SearchRecord(string filename, int RecordID);
+int SearchARecord(string filename, int RecordID);
 
 #endif //A2_SEARCH_H
