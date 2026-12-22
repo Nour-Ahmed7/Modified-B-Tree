@@ -40,7 +40,7 @@ int FindLeafPath(string filename,int key,int path[],int& pathLen)
     return -1;
 }
 
-int SearchRecord(string filename, int RecordID)
+int SearchARecord(string filename, int RecordID)
 {
     int path[64];
     int pathLen = 0;
