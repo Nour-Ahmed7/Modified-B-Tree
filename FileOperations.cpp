@@ -62,9 +62,10 @@ void WriteNode(string filename, int nodeIndex, Node node) {
 
 // Creates and initializes the index file
 // ======================================
+
+
 void CreateIndexFileFile(string filename, int numberOfRecords) {
 
-    // Open the file in binary write mode
     ofstream file(filename, ios::binary);
 
     if (!file) {
@@ -73,25 +74,24 @@ void CreateIndexFileFile(string filename, int numberOfRecords) {
 
     Node node;
 
-    // Initialize all nodes
     for (int i = 0; i < numberOfRecords; i++) {
 
-        // Initialize all values with -1
         for (int j = 0; j < 11; j++) {
             node.values[j] = -1;
         }
 
-        // Link to the next free node
+        // Link each free node to the next one
         if (i < numberOfRecords - 1) {
             node.values[1] = i + 1;
         }
 
-        // Write the node to the file
         file.write((char*)&node, sizeof(Node));
     }
 
     file.close();
 }
+
+
 
 // Displays all nodes in the index file
 // ====================================
